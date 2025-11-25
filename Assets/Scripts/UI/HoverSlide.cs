@@ -40,7 +40,7 @@ public class HoverSlide : MonoBehaviour
 
     // 열림
     public void OnPointerEnter(PointerEventData eventData) {
-        Debug.Log("Enter");
+        //Debug.Log("Enter");
         if (currentCoroutine != null) StopCoroutine(currentCoroutine);
         currentTime = 0;
         currentCoroutine = HoverSlideCoroutine(false);
@@ -49,7 +49,7 @@ public class HoverSlide : MonoBehaviour
 
     // 닫힘
     public void OnPointerExit(PointerEventData eventData) {
-        Debug.Log("Exit");
+        //Debug.Log("Exit");
         if (currentCoroutine != null) StopCoroutine(currentCoroutine);
         currentTime = 0;
         currentCoroutine = HoverSlideCoroutine(true);

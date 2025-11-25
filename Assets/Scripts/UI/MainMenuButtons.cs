@@ -37,7 +37,10 @@ public class MainMenuButtons : MonoBehaviour
     }
     
     public void ExitButton(){
-        //UnityEditor.EditorApplication.isPlaying = false;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 }

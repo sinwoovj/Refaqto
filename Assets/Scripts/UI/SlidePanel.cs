@@ -5,17 +5,18 @@ public class SlidePanel : MonoBehaviour
 {
     private IEnumerator currentCoroutine;
 
-    public Transform startPosition;
-    public Transform endPosition;
     public GameObject SlidePanelArrow;
 
     public float lerpTime = 0.5f;
     private float currentTime = 0;
     private bool isOpen = true;
 
+    public Vector3 st;
+    public Vector3 ed;
+
     private void Start()
     {
-        this.transform.position = startPosition.position;
+        transform.position = st;
     }
 
     public void SlidePanelFunc()
@@ -28,10 +29,7 @@ public class SlidePanel : MonoBehaviour
     }
 
     private IEnumerator SlidePanelCoroutine(bool isopen)
-    {
-        Vector3 ed = endPosition.position;
-        Vector3 st = startPosition.position;
-
+    {        
         while (currentTime <= lerpTime)
         {
             currentTime += Time.deltaTime;
